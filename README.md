@@ -129,4 +129,4 @@ node src/index.js
 
 # Author
 
-Renan Gustavo
+Renan Candim

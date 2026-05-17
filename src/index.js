@@ -10,11 +10,37 @@ const program = fs
     .readFileSync("programs/test.cpu", "utf-8")
     .split("\n");
 
-for (const line of program) {
+// Mapeia labels
+const labels = {};
 
-    if (line.trim() === "") continue;
+program.forEach((line, index) => {
 
-    cpu.execute(line);
+    const trimmed = line.trim();
+
+    if (trimmed.endsWith(":")) {
+
+        const labelName = trimmed.replace(":", "");
+
+        labels[labelName] = index;
+    }
+});
+
+let pointer = 0;
+
+while (pointer < program.length) {
+
+    const line = program[pointer];
+
+    const result = cpu.execute(line);
+
+    if (result && result.jumpTo) {
+
+        pointer = labels[result.jumpTo];
+
+        continue;
+    }
+
+    pointer++;
 }
 
 console.log("\nREGISTRADORES:");
